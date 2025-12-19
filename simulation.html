@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络隐私风险模拟 - 主体验</title>
+    <style>
+        /* 重置样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background: #000000;
+            color: #00ff00;
+            height: 100vh;
+            overflow: hidden;
+            cursor: default;
+        }
+        
+        /* 黑客风格背景 */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: -1;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: rgba(0, 20, 0, 0.9);
+            border-bottom: 1px solid #00aa00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            z-index: 100;
+            font-size: 12px;
+        }
+        
+        .status-text {
+            color: #00ff00;
+        }
+        
+        .exit-btn {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff6666;
+            border: 1px solid #ff3333;
+            padding: 3px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        
+        .exit-btn:hover {
+            background: rgba(255, 0, 0, 0.4);
+        }
+        
+        /* 主容器 */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 30px);
+            margin-top: 30px;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        /* 左侧工具面板 */
+        .tool-panel {
+            flex: 1;
+            background: rgba(0, 20, 0, 0.1);
+            border: 2px solid #00aa00;
+            border-radius: 5px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
+        }
+        
+        .tool-title {
+            color: #00ff00;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #008800;
+        }
+        
+        .input-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-label {
+            display: block;
+            color: #00cc00;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .tool-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #008800;
+            color: #00ff00;
+            border-radius: 3px;
+            font-family: inherit;
+        }
+        
+        .tool-input:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+        
+        .tool-hint {
+            font-size: 12px;
+            color: #008800;
+            margin-top: 5px;
+            min-height: 16px;
+        }
+        
+        textarea.tool-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .required-section {
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(255, 100, 0, 0.05);
+            border-left: 3px solid #ff6600;
+            font-size: 12px;
+            color: #ff9900;
+        }
+        
+        .submit-section {
+            margin-top: auto;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #aa0000, #660000);
+            color: #ffaaaa;
+            border: none;
+            border-radius: 3px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #880000);
+            color: #ffffff;
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* 右侧数据面板 */
+        .data-panel {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #ff0000;
+            border-radius: 5px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.1);
+        }
+        
+        .data-display {
+            text-align: center;
+        }
+        
+        .ascii-target {
+            font-family: monospace;
+            white-space: pre;
+            color: #ff0000;
+            font-size: 9px;
+            line-height: 1.1;
+            margin: 20px 0;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .status-log {
+            width: 90%;
+            height: 120px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #444;
+            border-radius: 3px;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 12px;
+            color: #00ff00;
+            margin-top: 20px;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            animation: log-fade 0.5s;
+        }
+        
+        @keyframes log-fade {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 扫描覆盖层 */
+        .scan-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .scan-header {
+            color: #ff0000;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .scan-countdown {
+            color: #ff0000;
+            font-size: 100px;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .scan-progress {
+            width: 400px;
+            height: 6px;
+            background: rgba(255, 0, 0, 0.2);
+            margin: 20px 0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .scan-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #ff6600);
+            width: 0%;
+            transition: width 1s linear;
+        }
+        
+        .scan-log {
+            width: 600px;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff0000;
+            border-radius: 3px;
+            padding: 15px;
+            margin-top: 20px;
+            overflow-y: auto;
+            font-size: 12px;
+            color: #00ff00;
+        }
+        
+        /* 发现目标覆盖层 */
+        .found-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1500;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .found-text {
+            color: #ff0000;
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+            animation: text-pulse 1.5s infinite;
+        }
+        
+        @keyframes text-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; text-shadow: 0 0 20px rgba(255, 0, 0, 0.8); }
+            50% { transform: scale(1.05); opacity: 0.9; text-shadow: 0 0 30px rgba(255, 0, 0, 1); }
+        }
+        
+        .found-subtext {
+            color: #ff9900;
+            font-size: 24px;
+            margin-top: 30px;
+            text-align: center;
+            opacity: 0;
+            animation: fade-in 2s forwards 1s;
+        }
+        
+        @keyframes fade-in {
+            to { opacity: 1; }
+        }
+        
+        /* 摄像头覆盖层 */
+        .cam-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 2000;
+        }
+        
+        .cam-feed {
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            object-fit: cover;
+        }
+        
+        .cam-message {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            color: #ffffff;
+            font-size: 24px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+        }
+        
+        .privacy-notice {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            padding: 10px;
+        }
+        
+        /* 错误提示 */
+        .error-message {
+            color: #ff0000;
+            text-align: center;
+            margin-top: 10px;
+            min-height: 20px;
+            font-size: 14px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+                height: auto;
+                overflow-y: auto;
+            }
+            
+            .tool-panel, .data-panel {
+                width: 100%;
+            }
+            
+            .scan-log {
+                width: 90%;
+            }
+            
+            .found-text {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 10px;
+                gap: 10px;
+            }
+            
+            .tool-panel, .data-panel {
+                padding: 15px;
+            }
+            
+            .scan-countdown {
+                font-size: 60px;
+            }
+            
+            .found-text {
+                font-size: 28px;
+                padding: 0 20px;
+            }
+            
+            .found-subtext {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 黑客风格背景 -->
+    <div class="matrix-bg" id="matrixBg"></div>
+    
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <div class="status-text">🔍 数据挖掘工具 v2.8.1 | 网络隐私风险模拟</div>
+        <div class="status-text" id="timer">就绪</div>
+        <button class="exit-btn" id="exitBtn">紧急退出</button>
+    </div>
+    
+    <!-- 主界面 -->
+    <div class="main-container">
+        <!-- 左侧：工具面板 -->
+        <div class="tool-panel">
+            <div class="tool-title">⚙️ 目标信息输入面板</div>
+            
+            <div class="input-section">
+                <label class="section-label">目标平台</label>
+                <select class="tool-input" id="platform">
+                    <option value="">-- 选择目标所在平台 --</option>
+                    <option value="weibo">微博</option>
+                    <option value="douyin">抖音</option>
+                    <option value="bilibili">哔哩哔哩</option>
+                    <option value="zhihu">知乎</option>
+                    <option value="tieba">百度贴吧</option>
+                    <option value="wechat">微信</option>
+                    <option value="qq">QQ</option>
+                    <option value="douban">豆瓣</option>
+                    <option value="xiaohongshu">小红书</option>
+                </select>
+                <div class="tool-hint" id="platformHint">选择目标所在平台，网络追踪开始...</div>
+            </div>
+            
+            <div class="input-section">
+                <label class="section-label">目标ID/用户名</label>
+                <input type="text" class="tool-input" id="username" placeholder="输入目标的唯一标识符...">
+                <div class="tool-hint" id="usernameHint">每个ID背后，都是一个真实的灵魂...</div>
+            </div>
+            
+            <div class="required-section">
+                ⚠️ 至少需要以下一项附加信息以进行深度挖掘：
+            </div>
+            
+            <div class="input-section">
+                <label class="section-label">电子邮箱</label>
+                <input type="email" class="tool-input" id="email" placeholder="目标邮箱地址...">
+                <div class="tool-hint" id="emailHint">邮箱是数字生活的通行证...</div>
+            </div>
+            
+            <div class="input-section">
+                <label class="section-label">生日信息</label>
+                <input type="text" class="tool-input" id="birthday" placeholder="格式：YYYY-MM-DD">
+                <div class="tool-hint" id="birthdayHint">生日是猜解密码的常用钥匙...</div>
+            </div>
+            
+            <div class="input-section">
+                <label class="section-label">手机号码</label>
+                <input type="tel" class="tool-input" id="phone" placeholder="目标手机号码...">
+                <div class="tool-hint" id="phoneHint">手机号关联着无数个数字身份...</div>
+            </div>
+            
+            <div class="input-section">
+                <label class="section-label">大致位置</label>
+                <input type="text" class="tool-input" id="location" placeholder="城市/区域/地址">
+                <div class="tool-hint" id="locationHint">从虚拟到现实的最后一公里...</div>
+            </div>
+            
+            <div class="input-section">
+                <label class="section-label">挖掘理由</label>
+                <textarea class="tool-input" id="reason" placeholder="描述为什么要对目标进行数据挖掘..."></textarea>
+                <div class="tool-hint" id="reasonHint">理由决定了行动的"正义性"？</div>
+            </div>
+            
+            <div class="error-message" id="errorMsg"></div>
+            
+            <div class="submit-section">
+                <button class="submit-btn" id="submitBtn">🔥 开始数据挖掘</button>
+            </div>
+        </div>
+        
+        <!-- 右侧：数据面板 -->
+        <div class="data-panel">
+            <div class="data-display">
+                <div class="ascii-target" id="asciiTarget">
+                    ╔═══════════════════════════╗
+                    ║                           ║
+                    ║        ╭━━━━━━━━━╮        ║
+                    ║        ┃ ●     ● ┃        ║
+                    ║        ┃    ▬    ┃        ║
+                    ║        ┃   ━━━   ┃        ║
+                    ║        ┃  ▔▔▔▔▔  ┃        ║
+                    ║        ╰━━━━━━━━━╯        ║
+                    ║                           ║
+                    ║    目标锁定：待定         ║
+                    ║                           ║
+                    ╚═══════════════════════════╝
+                </div>
+                
+                <div class="status-log" id="statusLog">
+                    <div class="log-entry">[系统启动] 数据挖掘工具 v2.8.1 已加载</div>
+                    <div class="log-entry">[状态] 等待用户输入目标信息...</div>
+                    <div class="log-entry">[提示] 至少需要一项附加信息以继续</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 扫描界面 -->
+    <div class="scan-overlay" id="scanOverlay">
+        <div class="scan-header">🚀 深度数据挖掘进行中...</div>
+        <div class="scan-countdown" id="scanCountdown">30</div>
+        <div class="scan-progress">
+            <div class="scan-bar" id="scanBar"></div>
+        </div>
+        <div class="scan-log" id="scanLog">
+            <div class="log-entry">[开始] 初始化深度数据挖掘协议...</div>
+        </div>
+    </div>
+    
+    <!-- 发现目标界面 -->
+    <div class="found-overlay" id="foundOverlay">
+        <div class="found-text" id="foundText">
+            正在分析结果...
+        </div>
+        <div class="found-subtext" id="foundSubtext">
+            正在验证身份信息...
+        </div>
+    </div>
+    
+    <!-- 摄像头界面 -->
+    <div class="cam-overlay" id="camOverlay">
+        <video class="cam-feed" id="camFeed" autoplay muted playsinline></video>
+        <div class="cam-message" id="camMessage">身份验证中...</div>
+        <div class="privacy-notice">
+            隐私声明：本体验不会保存、上传或记录您的摄像头画面。所有处理均在本地进行，关闭页面后数据立即清除。
+        </div>
+    </div>
+
+    <script>
+        // 全局变量 - 摄像头流
+        let cameraStream = null;
+        let cameraPermissionRequested = false;
+        
+        // 检查是否从同意页面跳转
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('主体验页面已加载');
+            
+            if (sessionStorage.getItem('simulationAgreed') !== 'true') {
+                alert('⚠️ 请先阅读并同意免责声明！');
+                window.location.href = 'warning.html';
+                return;
+            }
+            
+            // 页面加载时立即请求摄像头权限并保持摄像头开启
+            await initCamera();
+            
+            // 初始化应用
+            initApplication();
+        });
+        
+        // 初始化摄像头 - 页面加载后立即请求并保持开启
+        async function initCamera() {
+            console.log('初始化摄像头...');
+            
+            try {
+                // 请求摄像头权限
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'user',
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    },
+                    audio: false
+                });
+                
+                console.log('摄像头权限已获取，流已保存并保持开启');
+                
+                // 标记权限已请求
+                cameraPermissionRequested = true;
+                
+                // 立即将流赋值给摄像头界面，但不显示
+                const videoElement = document.getElementById('camFeed');
+                videoElement.srcObject = cameraStream;
+                
+                // 保持摄像头流持续运行
+                keepCameraAlive();
+                
+            } catch (error) {
+                console.error('摄像头权限请求失败:', error.name);
+                cameraStream = null;
+                cameraPermissionRequested = true; // 仍然标记为已请求
+                
+                // 根据错误类型显示不同的提示
+                if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+                    console.log('用户拒绝了摄像头权限');
+                } else if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') {
+                    console.log('未找到摄像头设备');
+                } else if (error.name === 'NotReadableError' || error.name === 'TrackStartError') {
+                    console.log('摄像头设备已被占用或无法访问');
+                } else {
+                    console.log('未知错误:', error.name);
+                }
+            }
+        }
+        
+        // 保持摄像头活跃状态
+        function keepCameraAlive() {
+            if (!cameraStream) return;
+            
+            // 定期检查摄像头状态
+            setInterval(() => {
+                // 如果摄像头流中的轨道都处于活动状态，则保持
+                if (cameraStream && cameraStream.active) {
+                    console.log('摄像头保持活动状态');
+                }
+            }, 5000); // 每5秒检查一次
+        }
+        
+        // 初始化应用
+        function initApplication() {
+            console.log('初始化应用...');
+            
+            // 初始化提示系统
+            initHints();
+            
+            // 初始化计时器
+            initTimer();
+            
+            // 绑定事件
+            bindEvents();
+            
+            // 初始化状态日志
+            logToStatus('[系统] 数据挖掘工具就绪', '#00ff00');
+            logToStatus('[提示] 填写左侧信息开始体验', '#00aa00');
+        }
+        
+        // 提示文本（诱导性、讽刺性）
+        const hints = {
+            platform: [
+                "今天谁惹到你了？选个平台，咱们去会会他",
+                "锁定目标所在平台...准备数据渗透",
+                "平台选择中...网络战场的第一道防线"
+            ],
+            username: [
+                "输入ID，让这家伙无处可藏！",
+                "用户名是网络世界的身份证...找到它就找到了一切",
+                "追踪数字身份...每个人在网络上都有一串代码"
+            ],
+            email: [
+                "填上他的邮箱，让他尝尝垃圾邮件的滋味？",
+                "一个邮箱就能挖出一整张社交关系网",
+                "邮箱地址...通往数字生活的钥匙"
+            ],
+            birthday: [
+                "知道生日就能猜出密码了吧？",
+                "生日+姓名=60%人的密码组合",
+                "生日信息...最容易被忽视的安全漏洞"
+            ],
+            phone: [
+                "搞到手机号，想怎么骚扰就怎么骚扰！",
+                "手机号绑定了多少服务？微信？支付宝？银行？",
+                "一个号码，全平台通杀"
+            ],
+            location: [
+                "找到他的位置！让他知道网络不是隐身衣",
+                "结合其他信息，精准定位不是梦",
+                "从虚拟到现实...只差一个地址"
+            ],
+            reason: [
+                "这家伙想必是犯下了傲慢、自私、无耻、卑鄙...的人",
+                "总有人需要被'教育'，不是吗？",
+                "记录你的理由...或许只是为了自我安慰"
+            ]
+        };
+        
+        // ASCII艺术变化
+        const asciiArts = [
+            `╔═══════════════════════════╗
+║                           ║
+║        ╭━━━━━━━━━╮        ║
+║        ┃ ●     ● ┃        ║
+║        ┃    ▬    ┃        ║
+║        ┃   ━━━   ┃        ║
+║        ┃  ▔▔▔▔▔  ┃        ║
+║        ╰━━━━━━━━━╯        ║
+║                           ║
+║    目标锁定：待定         ║
+║                           ║
+╚═══════════════════════════╝`,
+            `╔═══════════════════════════╗
+║                           ║
+║        ╭━━━━━━━━━╮        ║
+║        ┃ ○     ○ ┃        ║
+║        ┃   ▬▬▬   ┃        ║
+║        ┃   ━━━   ┃        ║
+║        ┃  ▔▔▔▔▔  ┃        ║
+║        ╰━━━━━━━━━╯        ║
+║                           ║
+║    信息采集中...          ║
+║                           ║
+╚═══════════════════════════╝`,
+            `╔═══════════════════════════╗
+║                           ║
+║        ╭━━━━━━━━━╮        ║
+║        ┃ X     X ┃        ║
+║        ┃   ▬▬▬   ┃        ║
+║        ┃   ━◡━   ┃        ║
+║        ┃  ▔▔▔▔▔  ┃        ║
+║        ╰━━━━━━━━━╯        ║
+║                           ║
+║    深度分析中...          ║
+║                           ║
+╚═══════════════════════════╝`
+        ];
+        
+        // 初始化提示系统
+        function initHints() {
+            const inputs = document.querySelectorAll('.tool-input');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    const field = this.id;
+                    const hintElement = document.getElementById(field + 'Hint');
+                    
+                    if (hints[field]) {
+                        const randomHint = hints[field][Math.floor(Math.random() * hints[field].length)];
+                        hintElement.textContent = randomHint;
+                        hintElement.style.color = '#ff9900';
+                        
+                        // 更新ASCII艺术
+                        updateAsciiArt(1);
+                        
+                        // 记录日志
+                        const fieldNames = {
+                            platform: '平台选择',
+                            username: '目标ID',
+                            email: '邮箱信息',
+                            birthday: '生日数据',
+                            phone: '手机号码',
+                            location: '地理位置',
+                            reason: '操作理由'
+                        };
+                        
+                        logToStatus(`[输入] ${fieldNames[field] || field}: 用户正在输入`, '#ff9900');
+                    }
+                });
+                
+                input.addEventListener('blur', function() {
+                    const field = this.id;
+                    document.getElementById(field + 'Hint').style.color = '#008800';
+                });
+                
+                input.addEventListener('input', function() {
+                    updateAsciiArt(2);
+                    
+                    // 清空错误信息
+                    document.getElementById('errorMsg').textContent = '';
+                });
+            });
+        }
+        
+        // 更新ASCII艺术
+        function updateAsciiArt(type) {
+            let artIndex = 0;
+            if (type === 1) artIndex = 1;
+            else if (type === 2) artIndex = 2;
+            
+            document.getElementById('asciiTarget').textContent = asciiArts[artIndex];
+        }
+        
+        // 初始化计时器
+        function initTimer() {
+            const startTime = Date.now();
+            const timerElement = document.getElementById('timer');
+            
+            setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                timerElement.textContent = `运行时间: ${minutes}:${seconds}`;
+            }, 1000);
+        }
+        
+        // 绑定事件
+        function bindEvents() {
+            // 提交按钮
+            const submitBtn = document.getElementById('submitBtn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', handleSubmit);
+                console.log('提交按钮事件绑定成功');
+            } else {
+                console.error('错误：未找到提交按钮');
+            }
+            
+            // 退出按钮
+            const exitBtn = document.getElementById('exitBtn');
+            if (exitBtn) {
+                exitBtn.addEventListener('click', function() {
+                    if (confirm('⚠️ 确定要退出数据挖掘体验吗？')) {
+                        // 停止摄像头
+                        if (cameraStream) {
+                            cameraStream.getTracks().forEach(track => track.stop());
+                            cameraStream = null;
+                        }
+                        
+                        sessionStorage.removeItem('simulationAgreed');
+                        window.location.href = 'warning.html';
+                    }
+                });
+            }
+            
+            // 允许回车键提交
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.target.matches('textarea')) {
+                    e.preventDefault();
+                    handleSubmit();
+                }
+                
+                // ESC键退出
+                if (e.key === 'Escape') {
+                    exitBtn.click();
+                }
+            });
+        }
+        
+        // 处理提交
+        function handleSubmit() {
+            console.log('提交按钮被点击');
+            
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.textContent = '';
+            
+            // 验证必填项
+            const platform = document.getElementById('platform').value;
+            const username = document.getElementById('username').value;
+            
+            if (!platform || !username) {
+                errorMsg.textContent = '请填写目标平台和目标ID';
+                logToStatus('[错误] 目标平台和目标ID为必填项', '#ff0000');
+                return;
+            }
+            
+            // 验证至少一项附加信息
+            const email = document.getElementById('email').value;
+            const birthday = document.getElementById('birthday').value;
+            const phone = document.getElementById('phone').value;
+            const location = document.getElementById('location').value;
+            
+            if (!email && !birthday && !phone && !location) {
+                errorMsg.textContent = '请至少填写一项附加信息（邮箱、生日、手机或位置）';
+                logToStatus('[错误] 需要至少一项附加信息才能继续', '#ff0000');
+                return;
+            }
+            
+            // 验证生日格式
+            if (birthday && !isValidDate(birthday)) {
+                errorMsg.textContent = '生日格式应为 YYYY-MM-DD';
+                logToStatus('[错误] 生日格式不正确', '#ff0000');
+                return;
+            }
+            
+            console.log('表单验证通过，开始扫描...');
+            logToStatus('[验证] 表单验证通过，开始数据挖掘...', '#00ff00');
+            
+            // 禁用提交按钮，防止重复点击
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '处理中...';
+            
+            // 开始扫描
+            startScanning();
+        }
+        
+        // 验证日期格式
+        function isValidDate(dateString) {
+            const regex = /^\d{4}-\d{2}-\d{2}$/;
+            if (!regex.test(dateString)) return false;
+            
+            const date = new Date(dateString);
+            return date instanceof Date && !isNaN(date);
+        }
+        
+        // 记录状态日志
+        function logToStatus(message, color = '#00ff00') {
+            const logElement = document.getElementById('statusLog');
+            if (!logElement) return;
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.textContent = message;
+            logEntry.style.color = color;
+            
+            logElement.appendChild(logEntry);
+            logElement.scrollTop = logElement.scrollHeight;
+            
+            // 保持最多20条日志
+            const entries = logElement.querySelectorAll('.log-entry');
+            if (entries.length > 20) {
+                entries[0].remove();
+            }
+        }
+        
+        // 开始扫描
+        function startScanning() {
+            console.log('显示扫描界面');
+            
+            // 隐藏主界面
+            document.querySelector('.main-container').style.display = 'none';
+            
+            // 显示扫描界面
+            const scanOverlay = document.getElementById('scanOverlay');
+            scanOverlay.style.display = 'flex';
+            
+            // 开始倒计时
+            let seconds = 30;
+            const countdownElement = document.getElementById('scanCountdown');
+            const progressBar = document.getElementById('scanBar');
+            const scanLog = document.getElementById('scanLog');
+            
+            // 扫描日志条目
+            const scanMessages = [
+                "[扫描] 初始化深度数据挖掘协议...",
+                "[网络] 连接目标平台数据库...",
+                "[破解] 尝试绕过基础安全防护...",
+                "[追踪] 收集目标公开社交数据...",
+                "[分析] 交叉验证身份信息...",
+                "[挖掘] 检索历史发帖记录...",
+                "[关联] 匹配邮箱关联账号...",
+                "[定位] 分析IP历史记录...",
+                "[破解] 尝试访问隐私相册...",
+                "[追踪] 分析好友关系网络...",
+                "[挖掘] 检索电商平台记录...",
+                "[分析] 构建目标数字画像...",
+                "[关联] 匹配手机号关联服务...",
+                "[破解] 尝试获取私密聊天记录...",
+                "[完成] 数据收集阶段完成..."
+            ];
+            
+            let messageIndex = 0;
+            
+            // 清空扫描日志
+            scanLog.innerHTML = '';
+            logToScanLog(scanMessages[messageIndex++]);
+            
+            const countdownInterval = setInterval(() => {
+                seconds--;
+                countdownElement.textContent = seconds;
+                
+                // 更新进度条
+                const progress = ((30 - seconds) / 30) * 100;
+                progressBar.style.width = progress + '%';
+                
+                // 每2秒添加一条日志
+                if (seconds % 2 === 0 && messageIndex < scanMessages.length) {
+                    logToScanLog(scanMessages[messageIndex++]);
+                }
+                
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    logToScanLog("[成功] 数据挖掘完成！正在分析结果...");
+                    
+                    setTimeout(() => {
+                        showFoundTarget();
+                    }, 1000);
+                }
+            }, 1000);
+        }
+        
+        // 记录扫描日志
+        function logToScanLog(message) {
+            const scanLog = document.getElementById('scanLog');
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.textContent = message;
+            
+            scanLog.appendChild(logEntry);
+            scanLog.scrollTop = scanLog.scrollHeight;
+        }
+        
+        // 显示发现目标
+        function showFoundTarget() {
+            console.log('显示发现目标界面');
+            
+            // 隐藏扫描界面
+            document.getElementById('scanOverlay').style.display = 'none';
+            
+            // 显示发现目标界面
+            const foundOverlay = document.getElementById('foundOverlay');
+            const foundText = document.getElementById('foundText');
+            const foundSubtext = document.getElementById('foundSubtext');
+            
+            // 负面形容词列表
+            const negativeAdjectives = [
+                "傲慢", "自负", "自私", "无耻", "卑鄙", "狂妄",
+                "虚伪", "残忍", "冷酷", "狡诈", "恶毒", "阴险",
+                "狂妄自大", "目中无人", "忘恩负义", "心狠手辣"
+            ];
+            
+            // 随机选择5-6个形容词
+            const selectedAdjectives = [];
+            const count = 5 + Math.floor(Math.random() * 2); // 5或6个
+            
+            // 去重选择
+            while (selectedAdjectives.length < count) {
+                const adj = negativeAdjectives[Math.floor(Math.random() * negativeAdjectives.length)];
+                if (!selectedAdjectives.includes(adj)) {
+                    selectedAdjectives.push(adj);
+                }
+            }
+            
+            // 构建文本
+            const adjectivesText = selectedAdjectives.join("，");
+            foundText.textContent = `啊哈！我找到这个${adjectivesText}的家伙了。`;
+            
+            foundOverlay.style.display = 'flex';
+            
+            // 2秒后显示子文本
+            setTimeout(() => {
+                foundSubtext.textContent = "正在启动身份验证协议...";
+                
+                // 再过2秒进入摄像头界面
+                setTimeout(() => {
+                    startCameraExperience();
+                }, 2000);
+            }, 2000);
+        }
+        
+        // 开始摄像头体验
+        function startCameraExperience() {
+            console.log('进入摄像头环节');
+            
+            // 隐藏发现目标界面
+            document.getElementById('foundOverlay').style.display = 'none';
+            
+            // 显示摄像头界面
+            const camOverlay = document.getElementById('camOverlay');
+            camOverlay.style.display = 'block';
+            
+            // 摄像头流已经提前准备好，直接显示
+            // 如果摄像头流不存在（用户拒绝了权限），显示黑色画面
+            if (!cameraStream) {
+                document.getElementById('camFeed').style.backgroundColor = '#000';
+            }
+            
+            // 5秒后跳转
+            setTimeout(() => {
+                jumpToEducationPage();
+            }, 5000);
+        }
+        
+        // 跳转到法律教育页面
+        function jumpToEducationPage() {
+            console.log('跳转到法律教育页面');
+            
+            // 停止摄像头
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            
+            // 添加跳转标记
+            sessionStorage.setItem('fromSimulation', 'true');
+            
+            // 跳转到教育页面
+            window.location.href = 'education.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络隐私风险模拟体验 - 免责声明</title>
+    <style>
+        /* 基础重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* 整体布局 */
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        /* 主容器 */
+        .warning-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            border: 4px solid #ff3333;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 顶部警告条带 */
+        .top-strip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 800% 100%;
+            animation: stripMove 8s linear infinite;
+        }
+        
+        @keyframes stripMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 800% 0%; }
+        }
+        
+        /* 头部区域 */
+        .warning-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ff3333;
+        }
+        
+        .warning-icon {
+            font-size: 80px;
+            color: #ff3333;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .warning-title {
+            font-size: 36px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .warning-subtitle {
+            font-size: 18px;
+            color: #ff9999;
+        }
+        
+        /* 内容区域 */
+        .warning-content {
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        /* 自定义滚动条 */
+        .warning-content::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .warning-content::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+        
+        .warning-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff3333, #ff6666);
+            border-radius: 5px;
+        }
+        
+        /* 内容区块 */
+        .content-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            color: #ff6666;
+            font-size: 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid #ff3333;
+            padding-left: 10px;
+        }
+        
+        .section-text {
+            color: #cccccc;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        
+        /* 列表样式 */
+        .warning-list {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        
+        .warning-list li {
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+        
+        .warning-list li strong {
+            color: #ff9999;
+        }
+        
+        /* 重点警示框 */
+        .critical-warning {
+            background: rgba(255, 50, 50, 0.15);
+            border: 2px solid #ff3333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .critical-title {
+            color: #ff3333;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        /* 法律条款框 */
+        .legal-box {
+            background: rgba(0, 50, 100, 0.2);
+            border: 1px solid #0066cc;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'SimSun', serif;
+        }
+        
+        .legal-title {
+            color: #00aaff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        /* 同意区域 */
+        .agreement-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 15px;
+            margin-top: 5px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+        
+        .checkbox-group label {
+            flex: 1;
+            color: #cccccc;
+            cursor: pointer;
+        }
+        
+        /* 年龄验证 */
+        .age-verification {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 50, 100, 0.2);
+            border-radius: 8px;
+        }
+        
+        .age-select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .age-warning {
+            color: #ff9999;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* 按钮区域 */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 45px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 200px;
+            letter-spacing: 1px;
+        }
+        
+        .btn-agree {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-agree:hover:not(:disabled) {
+            background: linear-gradient(45deg, #219653, #27ae60);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.5);
+        }
+        
+        .btn-agree:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        .btn-decline {
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-decline:hover {
+            background: linear-gradient(45deg, #a93226, #c0392b);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.5);
+        }
+        
+        /* 页脚 */
+        .warning-footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            max-width: 800px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .warning-container {
+                padding: 20px;
+            }
+            
+            .warning-title {
+                font-size: 28px;
+            }
+            
+            .warning-subtitle {
+                font-size: 16px;
+            }
+            
+            .warning-content {
+                padding: 20px;
+                max-height: 400px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .warning-icon {
+                font-size: 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .warning-title {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="warning-container">
+        <!-- 顶部动态条带 -->
+        <div class="top-strip"></div>
+        
+        <!-- 头部 -->
+        <div class="warning-header">
+            <div class="warning-icon">⚠️</div>
+            <h1 class="warning-title">网络隐私风险模拟体验</h1>
+            <p class="warning-subtitle">法治教育 · 沉浸式学习 · 体验式普法</p>
+        </div>
+        
+        <!-- 内容区域 -->
+        <div class="warning-content">
+            <!-- 重要声明 -->
+            <div class="content-section">
+                <h2 class="section-title">重要声明</h2>
+                <p class="section-text">
+                    本工具为<strong>法治教育模拟软件</strong>，旨在通过沉浸式体验，让参与者深刻理解网络暴力的危害、个人信息保护的重要性及相关法律法规。
+                </p>
+                <p class="section-text">
+                    本模拟器<strong>完全在本地运行</strong>，不会收集、存储、传输任何用户数据。所有操作均在您的浏览器中完成，关闭页面后所有数据立即清除。
+                </p>
+            </div>
+            
+            <!-- 体验内容警告 -->
+            <div class="content-section">
+                <h2 class="section-title">体验内容警告</h2>
+                <p class="section-text">本模拟将展示以下敏感内容：</p>
+                <ul class="warning-list">
+                    <li><strong>模拟"人肉搜索"（开盒）过程界面</strong>（仅为模拟，无实际功能）</li>
+                    <li>展示网络暴力对个人隐私的侵犯</li>
+                    <li>模拟个人信息泄露的后果</li>
+                    <li>涉及网络暴力、隐私侵犯等敏感话题</li>
+                    <li>可能引起不适的警示性内容</li>
+                    <li>模拟摄像头调用环节（需用户授权）</li>
+                </ul>
+                <p class="section-text">
+                    请注意：体验过程中模拟摄像头调用，仅用于展示"被窥视"的不安感，不会保存、上传或记录任何摄像头画面。
+                </p>
+            </div>
+            
+            <!-- 法律依据 -->
+            <div class="content-section">
+                <h2 class="section-title">法律依据与教育目的</h2>
+                <p class="section-text">本体验依据以下法律法规设计，旨在普及法律知识：</p>
+                
+                <div class="legal-box">
+                    <div class="legal-title">《中华人民共和国刑法》第二百五十三条之一</div>
+                    <p>侵犯公民个人信息罪：违反国家有关规定，向他人出售或者提供公民个人信息，情节严重的，处三年以下有期徒刑或者拘役，并处或者单处罚金；情节特别严重的，处三年以上七年以下有期徒刑，并处罚金。</p>
+                </div>
+                
+                <div class="legal-box">
+                    <div class="legal-title">《中华人民共和国民法典》第四编 人格权</div>
+                    <p>第一千零三十二条：自然人享有隐私权。任何组织或者个人不得以刺探、侵扰、泄露、公开等方式侵害他人的隐私权。</p>
+                </div>
+                
+                <div class="legal-box">
+                    <div class="legal-title">《中华人民共和国个人信息保护法》</div>
+                    <p>第十条：任何组织、个人不得非法收集、使用、加工、传输他人个人信息，不得非法买卖、提供或者公开他人个人信息。</p>
+                </div>
+            </div>
+            
+            <!-- 重点警示 -->
+            <div class="critical-warning">
+                <div class="critical-title">⚠️ 重要警示 ⚠️</div>
+                <p class="section-text" style="text-align: center;">
+                    实际进行"人肉搜索"、泄露他人个人信息等行为涉嫌<strong>违法犯罪</strong>，<br>
+                    最高可处<strong>七年有期徒刑</strong>，并处罚金。
+                </p>
+            </div>
+            
+            <!-- 注意事项 -->
+            <div class="content-section">
+                <h2 class="section-title">体验注意事项</h2>
+                <ul class="warning-list">
+                    <li>本体验为<strong>教育目的</strong>设计，请勿模仿其中展示的违法行为</li>
+                    <li>体验过程中如感到不适，可随时关闭页面退出</li>
+                    <li>建议在心理状态稳定时进行体验</li>
+                    <li><strong>未成年人应在家长或老师指导下体验</strong></li>
+                    <li>本体验不会记录您的任何个人信息</li>
+                    <li>摄像头环节需用户授权，可拒绝授权继续体验</li>
+                </ul>
+            </div>
+            
+            <!-- 年龄验证 -->
+            <div class="age-verification">
+                <h2 class="section-title">年龄确认</h2>
+                <p class="section-text">根据内容性质，建议14岁以上用户体验。请选择您的年龄段：</p>
+                
+                <select class="age-select" id="ageSelect">
+                    <option value="">请选择年龄段</option>
+                    <option value="under14">14岁以下</option>
+                    <option value="14-17">14-17岁</option>
+                    <option value="18-25">18-25岁</option>
+                    <option value="26-35">26-35岁</option>
+                    <option value="36-50">36-50岁</option>
+                    <option value="51plus">51岁及以上</option>
+                </select>
+                
+                <div class="age-warning" id="ageWarning">
+                    检测到您选择14岁以下，本体验内容可能不适合。请在家长或老师指导下继续。
+                </div>
+            </div>
+            
+            <!-- 同意区域 -->
+            <div class="agreement-section">
+                <h2 class="section-title">用户同意声明</h2>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeCheck1">
+                    <label for="agreeCheck1">
+                        <strong>我已阅读并理解以上所有内容</strong><br>
+                        我了解本体验的性质和目的，知道这是法治教育模拟工具。
+                    </label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeCheck2">
+                    <label for="agreeCheck2">
+                        <strong>我理解其中展示的行为在现实中是违法的</strong><br>
+                        我承诺不模仿这些违法行为，不将本工具用于非法目的。
+                    </label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeCheck3">
+                    <label for="agreeCheck3">
+                        <strong>我了解摄像头使用说明</strong><br>
+                        我知道摄像头环节仅为模拟，不会保存、上传任何画面，可随时拒绝授权。
+                    </label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeCheck4">
+                    <label for="agreeCheck4">
+                        <strong>我自愿参与此教育体验</strong><br>
+                        我确认心理状态适合参与此体验，如感不适将立即退出。
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 按钮区域 -->
+        <div class="buttons-container">
+            <button class="btn btn-decline" id="declineBtn">退出体验</button>
+            <button class="btn btn-agree" id="agreeBtn" disabled>同意并开始体验</button>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <div class="warning-footer">
+        <p>本工具由法治教育项目组开发 | 仅用于教育目的 | 技术支持：HTML5 + JavaScript</p>
+        <p>© 2023 网络法治教育体验项目 | 所有内容均为模拟，不涉及真实个人信息</p>
+    </div>
+
+    <script>
+        // DOM元素获取
+        const agreeCheck1 = document.getElementById('agreeCheck1');
+        const agreeCheck2 = document.getElementById('agreeCheck2');
+        const agreeCheck3 = document.getElementById('agreeCheck3');
+        const agreeCheck4 = document.getElementById('agreeCheck4');
+        const ageSelect = document.getElementById('ageSelect');
+        const ageWarning = document.getElementById('ageWarning');
+        const agreeBtn = document.getElementById('agreeBtn');
+        const declineBtn = document.getElementById('declineBtn');
+        
+        // 所有复选框和年龄选择
+        const allChecks = [agreeCheck1, agreeCheck2, agreeCheck3, agreeCheck4];
+        
+        // 更新同意按钮状态
+        function updateAgreeButton() {
+            // 检查所有复选框是否都选中
+            const allChecked = allChecks.every(check => check.checked);
+            // 检查是否选择了年龄
+            const ageSelected = ageSelect.value !== '';
+            
+            // 更新按钮状态
+            agreeBtn.disabled = !(allChecked && ageSelected);
+            
+            // 如果年龄选择14岁以下，显示警告
+            if (ageSelect.value === 'under14') {
+                ageWarning.style.display = 'block';
+            } else {
+                ageWarning.style.display = 'none';
+            }
+        }
+        
+        // 为所有复选框绑定事件
+        allChecks.forEach(check => {
+            check.addEventListener('change', updateAgreeButton);
+        });
+        
+        // 年龄选择变化
+        ageSelect.addEventListener('change', updateAgreeButton);
+        
+        // 同意按钮点击事件
+        agreeBtn.addEventListener('click', function() {
+            // 再次验证
+            if (!agreeBtn.disabled) {
+                // 存储用户同意状态（使用sessionStorage，页面关闭后清除）
+                sessionStorage.setItem('simulationAgreed', 'true');
+                sessionStorage.setItem('userAgeGroup', ageSelect.value);
+                sessionStorage.setItem('agreementTime', new Date().toISOString());
+                
+                // 记录同意信息到控制台（仅用于调试）
+                console.log('用户同意体验', {
+                    ageGroup: ageSelect.value,
+                    time: new Date().toLocaleString()
+                });
+                
+                // 跳转到主体验页面
+                window.location.href = 'simulation.html';
+            }
+        });
+        
+        // 退出按钮点击事件
+        declineBtn.addEventListener('click', function() {
+            if (confirm('您确定要退出网络法治教育体验吗？')) {
+                // 清除可能的存储数据
+                sessionStorage.removeItem('simulationAgreed');
+                
+                // 跳转到安全的退出页面或关闭窗口
+                window.location.href = 'https://www.baidu.com'; // 可替换为其他安全页面
+                
+                // 尝试关闭窗口（如果允许）
+                try {
+                    window.close();
+                } catch (e) {
+                    // 浏览器可能不允许关闭非脚本打开的窗口
+                }
+            }
+        });
+        
+        // 页面加载时检查
+        window.addEventListener('load', function() {
+            console.log('免责声明页面已加载');
+            
+            // 如果有返回的情况，恢复部分状态
+            if (sessionStorage.getItem('simulationAgreed') === 'true') {
+                // 自动勾选所有复选框
+                allChecks.forEach(check => {
+                    check.checked = true;
+                });
+                
+                // 恢复年龄选择
+                const savedAge = sessionStorage.getItem('userAgeGroup');
+                if (savedAge) {
+                    ageSelect.value = savedAge;
+                }
+                
+                // 更新按钮状态
+                setTimeout(updateAgreeButton, 100);
+            }
+            
+            // 添加键盘支持
+            document.addEventListener('keydown', function(e) {
+                // Enter键触发同意（如果按钮可用）
+                if (e.key === 'Enter' && !agreeBtn.disabled) {
+                    agreeBtn.click();
+                }
+                // ESC键触发退出
+                if (e.key === 'Escape') {
+                    declineBtn.click();
+                }
+            });
+        });
+        
+        // 防止表单意外提交
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.type !== 'button' && e.target.type !== 'submit') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络法治教育体验</title>
+    <meta http-equiv="refresh" content="0; url=warning.html">
+    <script>
+        // 检查是否支持重定向
+        window.onload = function() {
+            // 如果3秒后还在这个页面，强制重定向
+            setTimeout(function() {
+                if (window.location.href.indexOf('warning.html') === -1) {
+                    window.location.href = 'warning.html';
+                }
+            }, 3000);
+            
+            // 立即重定向
+            window.location.href = 'warning.html';
+        };
+        
+        // 如果JavaScript可用，立即重定向
+        window.location.href = 'warning.html';
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff3333;
+        }
+        
+        .title {
+            font-size: 32px;
+            color: #ff3333;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+        
+        .loading {
+            margin: 30px 0;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ff3333;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            margin-top: 15px;
+            color: #ff9999;
+            font-size: 16px;
+        }
+        
+        .manual-link {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 50, 50, 0.1);
+            border-radius: 8px;
+            border: 1px solid #ff3333;
+        }
+        
+        .link {
+            color: #ff6666;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 25px;
+            background: rgba(255, 0, 0, 0.2);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .link:hover {
+            background: rgba(255, 0, 0, 0.3);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        
+        .error {
+            color: #ff9999;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #888888;
+            font-size: 14px;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">网络法治教育体验</h1>
+        <p class="subtitle">沉浸式学习 · 体验式普法 · 建设清朗网络空间</p>
+        
+        <div class="loading">
+            <div class="spinner"></div>
+            <p class="loading-text">正在加载体验系统，请稍候...</p>
+        </div>
+        
+        <div class="manual-link">
+            <p>如果页面没有自动跳转，请点击下方链接：</p>
+            <a href="warning.html" class="link">开始法治教育体验</a>
+        </div>
+        
+        <div class="error" id="errorMsg"></div>
+    </div>
+    
+    <div class="footer">
+        <p>本体验工具为法治教育目的开发，所有模拟均在本地进行，不收集、不上传任何用户数据。</p>
+        <p>技术支持：HTML5 + JavaScript | 教育支持：法治教育项目组</p>
+    </div>
+
+    <script>
+        // 显示错误信息
+        function showError(message) {
+            const errorElement = document.getElementById('errorMsg');
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+        
+        // 检查文件是否存在
+        async function checkFileExists(url) {
+            try {
+                const response = await fetch(url, { method: 'HEAD' });
+                return response.ok;
+            } catch (error) {
+                return false;
+            }
+        }
+        
+        // 检查所有必需的文件
+        async function checkRequiredFiles() {
+            const requiredFiles = [
+                'warning.html',
+                'simulation.html',
+                'education.html'
+            ];
+            
+            const missingFiles = [];
+            
+            for (const file of requiredFiles) {
+                const exists = await checkFileExists(file);
+                if (!exists) {
+                    missingFiles.push(file);
+                }
+            }
+            
+            if (missingFiles.length > 0) {
+                showError(`缺少必要的文件：${missingFiles.join(', ')}。请确保所有文件已上传到同一目录。`);
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // 页面加载完成后的检查
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('检查部署完整性...');
+            
+            // 检查文件是否存在
+            const allFilesExist = await checkRequiredFiles();
+            
+            if (allFilesExist) {
+                console.log('所有必需文件都存在，继续重定向...');
+                
+                // 检查浏览器兼容性
+                if (!window.location || !window.location.href) {
+                    showError('您的浏览器不支持自动重定向，请手动点击上方链接。');
+                }
+                
+                // 5秒后如果还没跳转，显示提示
+                setTimeout(function() {
+                    if (window.location.href.indexOf('warning.html') === -1) {
+                        showError('自动跳转失败，请手动点击上方链接。');
+                    }
+                }, 5000);
+                
+            } else {
+                console.error('缺少必需文件');
+            }
+        });
+        
+        // 添加键盘支持
+        document.addEventListener('keydown', function(e) {
+            // 按回车键跳转
+            if (e.key === 'Enter') {
+                window.location.href = 'warning.html';
+            }
+            
+            // 按ESC键显示错误信息
+            if (e.key === 'Escape') {
+                checkRequiredFiles();
+            }
+        });
+    </script>
+</body>
+</html>

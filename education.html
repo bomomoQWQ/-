@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法治教育警示 - 网络不是法外之地</title>
+    <style>
+        /* 重置样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* 整体布局 */
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        /* 主容器 */
+        .education-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px solid #ff3333;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 标题区域 */
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #ff3333;
+        }
+        
+        .warning-icon {
+            font-size: 60px;
+            color: #ff3333;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .main-title {
+            font-size: 36px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .sub-title {
+            font-size: 20px;
+            color: #ff9999;
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            margin-bottom: 30px;
+        }
+        
+        /* 核心警示框 */
+        .core-warning {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff3333;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .warning-text {
+            font-size: 24px;
+            color: #ff6666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        /* 法律条文框 */
+        .law-section {
+            background: rgba(0, 30, 60, 0.7);
+            border-left: 5px solid #0066cc;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .law-title {
+            color: #00aaff;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .law-content {
+            color: #cccccc;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .law-article {
+            color: #00ff00;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        /* 法律条文代码样式 */
+        .law-code {
+            font-family: 'SimSun', serif;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #00aaff;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #aaddff;
+        }
+        
+        /* 刑法条文特别样式 */
+        .criminal-law {
+            background: rgba(255, 0, 0, 0.05);
+            border-left: 5px solid #ff3333;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .criminal-title {
+            color: #ff6666;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        /* 相关法律列表 */
+        .related-laws {
+            background: rgba(0, 50, 0, 0.3);
+            border: 1px solid #00aa00;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .related-title {
+            color: #00ff00;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .law-list {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+        
+        .law-list li {
+            margin-bottom: 10px;
+            color: #cccccc;
+        }
+        
+        .law-list li strong {
+            color: #00cc00;
+        }
+        
+        /* 后果警示 */
+        .consequences-section {
+            background: rgba(255, 100, 0, 0.1);
+            border: 1px solid #ff6600;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .consequences-title {
+            color: #ff9900;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .consequences-list {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+        
+        .consequences-list li {
+            margin-bottom: 8px;
+            color: #ffaaaa;
+        }
+        
+        /* 教育反思 */
+        .reflection-section {
+            background: rgba(0, 100, 100, 0.2);
+            border: 1px solid #00aaaa;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .reflection-title {
+            color: #00cccc;
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .reflection-text {
+            color: #aaffff;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-text {
+            color: #ffff00;
+            font-size: 20px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        /* 统计信息 */
+        .stats-box {
+            background: rgba(100, 0, 100, 0.2);
+            border: 1px solid #aa00aa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .stats-title {
+            color: #ff00ff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .stats-list {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        .stats-list li {
+            margin-bottom: 10px;
+            color: #ffaaff;
+        }
+        
+        /* 按钮区域 */
+        .buttons-section {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 18px 45px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(45deg, #0066cc, #004488);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .restart-btn:hover {
+            background: linear-gradient(45deg, #0088ff, #0066cc);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 136, 255, 0.5);
+        }
+        
+        .exit-btn {
+            background: linear-gradient(45deg, #666666, #444444);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 102, 102, 0.3);
+        }
+        
+        .exit-btn:hover {
+            background: linear-gradient(45deg, #888888, #666666);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(136, 136, 136, 0.5);
+        }
+        
+        /* 页脚 */
+        .education-footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #888888;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #444444;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .education-container {
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+            
+            .action-btn {
+                display: none;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .education-container {
+                padding: 25px;
+            }
+            
+            .main-title {
+                font-size: 28px;
+            }
+            
+            .sub-title {
+                font-size: 16px;
+            }
+            
+            .warning-text {
+                font-size: 20px;
+            }
+            
+            .buttons-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-btn {
+                width: 100%;
+                min-width: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .education-container {
+                padding: 20px;
+            }
+            
+            .main-title {
+                font-size: 24px;
+            }
+            
+            .law-title, .criminal-title, .related-title, .consequences-title {
+                font-size: 18px;
+            }
+            
+            .action-btn {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="education-container">
+        <!-- 标题区域 -->
+        <div class="title-section">
+            <div class="warning-icon">⚠️</div>
+            <h1 class="main-title">网络不是法外之地</h1>
+            <p class="sub-title">法治教育警示 - 个人信息保护与网络行为规范</p>
+        </div>
+        
+        <!-- 核心警示 -->
+        <div class="core-warning">
+            <p class="warning-text">
+                你试图"开盒"的目标——<br>
+                <strong>正是屏幕前的你自己</strong>
+            </p>
+            <p class="warning-text">
+                在你想侵犯他人隐私时<br>
+                你首先暴露的是自己的恶意
+            </p>
+        </div>
+        
+        <!-- 刑法条文 -->
+        <div class="criminal-law">
+            <h2 class="criminal-title">《中华人民共和国刑法》第二百五十三条之一</h2>
+            <p class="law-article">侵犯公民个人信息罪</p>
+            <div class="law-code">
+                违反国家有关规定，向他人出售或者提供公民个人信息，情节严重的，处三年以下有期徒刑或者拘役，并处或者单处罚金；情节特别严重的，处三年以上七年以下有期徒刑，并处罚金。
+                <br><br>
+                违反国家有关规定，将在履行职责或者提供服务过程中获得的公民个人信息，出售或者提供给他人的，依照前款的规定从重处罚。
+                <br><br>
+                窃取或者以其他方法非法获取公民个人信息的，依照第一款的规定处罚。
+                <br><br>
+                单位犯前三款罪的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照各该款的规定处罚。
+            </div>
+        </div>
+        
+        <!-- 相关法律 -->
+        <div class="related-laws">
+            <h2 class="related-title">相关法律法规</h2>
+            
+            <div class="law-section">
+                <h3 class="law-title">《中华人民共和国民法典》</h3>
+                <div class="law-content">
+                    <p class="law-article">第一千零三十二条 隐私权</p>
+                    <p>自然人享有隐私权。任何组织或者个人不得以刺探、侵扰、泄露、公开等方式侵害他人的隐私权。</p>
+                    
+                    <p class="law-article">第一千零三十四条 个人信息保护</p>
+                    <p>自然人的个人信息受法律保护。个人信息是以电子或者其他方式记录的能够单独或者与其他信息结合识别特定自然人的各种信息，包括自然人的姓名、出生日期、身份证件号码、生物识别信息、住址、电话号码、电子邮箱、健康信息、行踪信息等。</p>
+                    
+                    <p class="law-article">第一千零三十五条 个人信息处理原则</p>
+                    <p>处理个人信息的，应当遵循合法、正当、必要原则，不得过度处理。</p>
+                </div>
+            </div>
+            
+            <div class="law-section">
+                <h3 class="law-title">《中华人民共和国网络安全法》</h3>
+                <div class="law-content">
+                    <p class="law-article">第四十四条</p>
+                    <p>任何个人和组织不得窃取或者以其他非法方式获取个人信息，不得非法出售或者非法向他人提供个人信息。</p>
+                    
+                    <p class="law-article">第四十六条</p>
+                    <p>任何个人和组织应当对其使用网络的行为负责，不得设立用于实施诈骗，传授犯罪方法，制作或者销售违禁物品、管制物品等违法犯罪活动的网站、通讯群组，不得利用网络发布涉及实施诈骗，制作或者销售违禁物品、管制物品以及其他违法犯罪活动的信息。</p>
+                </div>
+            </div>
+            
+            <div class="law-section">
+                <h3 class="law-title">《中华人民共和国个人信息保护法》</h3>
+                <div class="law-content">
+                    <p class="law-article">第十条</p>
+                    <p>任何组织、个人不得非法收集、使用、加工、传输他人个人信息，不得非法买卖、提供或者公开他人个人信息；不得从事危害国家安全、公共利益的个人信息处理活动。</p>
+                    
+                    <p class="law-article">第六十九条</p>
+                    <p>处理个人信息侵害个人信息权益造成损害，个人信息处理者不能证明自己没有过错的，应当承担损害赔偿等侵权责任。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 违法后果 -->
+        <div class="consequences-section">
+            <h2 class="consequences-title">违法后果警示</h2>
+            <ul class="consequences-list">
+                <li><strong>刑事责任：</strong>侵犯公民个人信息罪最高可处七年有期徒刑</li>
+                <li><strong>民事责任：</strong>需赔偿受害人经济损失和精神损害</li>
+                <li><strong>行政责任：</strong>公安机关可处拘留、罚款等行政处罚</li>
+                <li><strong>社会影响：</strong>违法行为计入个人征信，影响就业、贷款等</li>
+                <li><strong>终身影响：</strong>犯罪记录将伴随终身，影响子女政审等</li>
+            </ul>
+        </div>
+        
+        <!-- 统计信息 -->
+        <div class="stats-box">
+            <h2 class="stats-title">网络暴力数据统计</h2>
+            <ul class="stats-list">
+                <li><strong>40%以上</strong>的网络暴力受害者出现抑郁、焦虑症状</li>
+                <li><strong>30%</strong>的受害者产生自杀念头</li>
+                <li><strong>25%</strong>的受害者实际尝试过自杀</li>
+                <li><strong>60%</strong>的受害者人际关系受到严重影响</li>
+                <li><strong>70%</strong>的受害者工作或学习受到干扰</li>
+            </ul>
+        </div>
+        
+        <!-- 教育反思 -->
+        <div class="reflection-section">
+            <h2 class="reflection-title">教育与反思</h2>
+            <p class="reflection-text">
+                你刚才体验的"数据挖掘"过程，在现实中就是"人肉搜索"（开盒）的违法行为。这种行为：
+            </p>
+            <ul class="law-list">
+                <li>严重侵犯他人的隐私权和人格尊严</li>
+                <li>可能导致受害者遭受网络暴力、现实骚扰</li>
+                <li>破坏社会信任，污染网络环境</li>
+                <li>违反法律法规，必将受到法律制裁</li>
+            </ul>
+            
+            <p class="highlight-text">
+                害人之心不可有，防人之心不可无
+            </p>
+            
+            <p class="reflection-text">
+                建设清朗网络空间，需要每个网民的自觉守法。每一次点击、每一条评论、每一次分享，都应在法律框架内进行。网络给了我们表达的自由，但自由从不是无边界的。
+            </p>
+        </div>
+        
+        <!-- 按钮区域 -->
+        <div class="buttons-section">
+            <button class="action-btn restart-btn" id="restartBtn">重新开始体验</button>
+            <button class="action-btn exit-btn" id="exitBtn">退出系统</button>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <div class="education-footer">
+        <p>本体验工具为法治教育目的开发，所有模拟均在本地进行，不收集、不上传任何用户数据。</p>
+        <p>技术支持：HTML5 + JavaScript | 教育支持：法治教育项目组</p>
+        <p>建设清朗网络空间，人人有责</p>
+    </div>
+
+    <script>
+        // 检查是否从simulation页面跳转过来
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('教育页面已加载');
+            
+            // 检查跳转来源
+            const fromSimulation = sessionStorage.getItem('fromSimulation') === 'true';
+            const simulationAgreed = sessionStorage.getItem('simulationAgreed') === 'true';
+            
+            if (!fromSimulation && !simulationAgreed) {
+                // 如果不是正常流程，重定向到开始页面
+                alert('⚠️ 请从主体验页面正常进入！');
+                window.location.href = 'warning.html';
+                return;
+            }
+            
+            // 清除跳转标记
+            sessionStorage.removeItem('fromSimulation');
+            
+            // 记录访问
+            const accessTime = new Date().toLocaleString();
+            console.log(`教育页面访问时间: ${accessTime}`);
+            
+            // 绑定按钮事件
+            bindButtonEvents();
+            
+            // 添加滚动动画
+            addScrollAnimations();
+        });
+        
+        // 绑定按钮事件
+        function bindButtonEvents() {
+            // 重新开始按钮
+            const restartBtn = document.getElementById('restartBtn');
+            if (restartBtn) {
+                restartBtn.addEventListener('click', function() {
+                    console.log('用户点击重新开始');
+                    
+                    // 清除所有存储的状态
+                    sessionStorage.clear();
+                    
+                    // 跳转到开始页面
+                    window.location.href = 'warning.html';
+                });
+            }
+            
+            // 退出按钮
+            const exitBtn = document.getElementById('exitBtn');
+            if (exitBtn) {
+                exitBtn.addEventListener('click', function() {
+                    if (confirm('确定要退出法治教育体验系统吗？')) {
+                        console.log('用户退出系统');
+                        
+                        // 清除所有数据
+                        sessionStorage.clear();
+                        localStorage.clear();
+                        
+                        // 尝试关闭窗口
+                        try {
+                            window.close();
+                        } catch (e) {
+                            // 如果无法关闭，跳转到空白页
+                            window.location.href = 'about:blank';
+                        }
+                    }
+                });
+            }
+            
+            // 添加键盘支持
+            document.addEventListener('keydown', function(e) {
+                // R键重新开始
+                if (e.key === 'r' || e.key === 'R') {
+                    restartBtn.click();
+                }
+                
+                // ESC键退出
+                if (e.key === 'Escape') {
+                    exitBtn.click();
+                }
+            });
+        }
+        
+        // 添加滚动动画
+        function addScrollAnimations() {
+            // 使用Intersection Observer API实现滚动动画
+            if ('IntersectionObserver' in window) {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                            entry.target.style.transition = 'opacity 0.8s, transform 0.8s';
+                        }
+                    });
+                }, observerOptions);
+                
+                // 观察所有内容区块
+                const sections = document.querySelectorAll('.law-section, .criminal-law, .related-laws, .consequences-section, .reflection-section, .stats-box');
+                sections.forEach(section => {
+                    section.style.opacity = '0';
+                    section.style.transform = 'translateY(20px)';
+                    observer.observe(section);
+                });
+            }
+        }
+        
+        // 添加页面访问统计
+        function trackPageView() {
+            // 这里可以添加统计代码
+            // 实际部署时，可以替换为真正的统计服务
+            console.log('教育页面被访问');
+            
+            // 示例：记录到localStorage（仅用于演示）
+            try {
+                const views = parseInt(localStorage.getItem('educationViews') || '0');
+                localStorage.setItem('educationViews', (views + 1).toString());
+                console.log(`教育页面访问次数: ${views + 1}`);
+            } catch (e) {
+                console.log('无法记录访问次数');
+            }
+        }
+        
+        // 页面完全加载后执行
+        window.addEventListener('load', function() {
+            // 延迟执行，确保所有资源加载完成
+            setTimeout(() => {
+                trackPageView();
+                
+                // 添加完成标记
+                sessionStorage.setItem('educationCompleted', 'true');
+                
+                // 显示欢迎消息（可选）
+                console.log('法治教育体验完成');
+                
+                // 可以在这里添加完成动画
+                const title = document.querySelector('.main-title');
+                if (title) {
+                    title.style.transition = 'color 2s';
+                    setTimeout(() => {
+                        title.style.color = '#ff9900';
+                    }, 1000);
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
